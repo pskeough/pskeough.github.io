@@ -1,0 +1,36 @@
+---
+title: "dlss5-post: DLSS 5 Neural Rendering After the Fact"
+description: "DLSS 5 neural rendering applied after the fact, to finished AI video, to any window on the desktop as it plays, and inside ComfyUI, running locally on an NVIDIA RTX card with no API or generation credits."
+techStack: ["Python", "C++", "Direct3D 11", "ReShade", "ComfyUI", "FFmpeg", "Nvidia DLSS 5"]
+githubLink: "https://github.com/pskeough/dlss5-post"
+status: "Released"
+order: 2.5
+---
+import Clip from '../../components/Clip.astro';
+
+## Overview
+
+dlss5-post takes Nvidia's DLSS 5 neural rendering (NR), built for games, and applies it to video after generation. The pass runs locally on an NVIDIA RTX card and costs no API or generation credits, and the video pipeline was built and timed on an RTX 5060 Ti. NR relights a clip as one image, building shadows onto faces and clothing and adding texture to skin. On a green screen composite the same behaviour lights the filmed subject and the AI-generated plate together. NR does not remove spill or repair a rough matte edge, and a composite has to start from a clean key. Under the hood the video pipeline drives Merserk's DLSS5 Visual Enhancer, and the live tool runs the kibblerz DLSS5-Reshade-AIO engine.
+
+<div class="media-grid">
+<Clip
+  src="/projects/dlss5-post/02_gardening_lamp_parlour_wipe.mp4"
+  poster="/projects/dlss5-post/02_gardening_lamp_parlour_wipe.jpg"
+  caption="Original on the left of the line, DLSS 5 on the right: the pass relights the parlour from its lamp."
+/>
+<Clip
+  src="/projects/dlss5-post/12_basilisk_face_rain_wipe.mp4"
+  poster="/projects/dlss5-post/12_basilisk_face_rain_wipe.jpg"
+  caption="A rain-soaked forest shot from MiniMax H3, original against the DLSS 5 pass."
+/>
+</div>
+
+## What is in it
+
+For rendered clips, the video pipeline runs NR with three presets, default, gentle and strong, plus optional DLSS Super Resolution upscaling and DLSS frame generation. A companion script renders wipe, side-by-side and 9:16 comparison videos. The DLSS5 Mirror captures any window, presents it on its own swapchain and runs NR, upscaling and frame generation over it live without injecting anything into the source, which can be a browser, a video player, an emulator or a game. Through a Claude Code skill an agent can run the pipeline and the comparison renders with the pre-run checks built in, and a ComfyUI workflow runs temporal NR on a loaded video and saves it back to MP4 with the source audio.
+
+## Hardware
+
+On RTX 50 cards NVIDIA's own build runs at full rate. RTX 40 cards run a community build at moderate cost, and RTX 20 and 30 cards run a community FP16 build at about half the frame rate.
+
+The video that tests the pipeline on my own films and on green screen footage is on the [Film & Video page](/films/dlss5-ai-video).

@@ -1,0 +1,21 @@
+---
+title: "DLSS 5, AI Video and Green Screen: De-Slopifying with Slop"
+description: "Nvidia's DLSS 5 neural rendering run as a free post pass over my own AI films, then over green screen footage of myself keyed into AI-generated rooms."
+kind: "Tutorial"
+# Placeholder until the video is uploaded: replace PENDING with the real YouTube URL.
+youtube: "https://youtu.be/PENDING"
+pubDate: 2026-12-10
+runtime: "10 min"
+tools: ["Nvidia DLSS 5", "MiniMax H3", "MatAnyone"]
+---
+import Clip from '../../components/Clip.astro';
+
+The video runs DLSS 5 neural rendering over AI video after generation, as a post pass on my own RTX card that costs no API or generation credits. Eleven shots from my AI films, all generated locally on MiniMax H3, play original against the DLSS 5 pass, with attention on lighting, shadows, skin and eyes. In the second half I filmed myself on green screen, keyed the footage into two AI-generated rooms, a library and a desk, and ran the same pass over each composite to test whether it blends a real person into a generated scene. In both rooms the pass lit me with the room's own lamps.
+
+A single pass on the finished shot gives the best result, since a second pass starts changing faces. Faces also come out darker, and a character's look can change between the original and the pass. Each shot needs a check before it is kept. With a clear light source such as a lamp or a window in frame the results are strongest, and on the green screen shots, lowering the contrast before the pass and restoring it afterwards helped. The pipeline is open source and documented on the [dlss5-post project page](/projects/dlss5-post).
+
+<Clip
+  src="/projects/dlss5-post/02_gardening_lamp_parlour_wipe.mp4"
+  poster="/projects/dlss5-post/02_gardening_lamp_parlour_wipe.jpg"
+  caption="Original on the left of the line, DLSS 5 on the right: the pass relights the parlour from its lamp."
+/>

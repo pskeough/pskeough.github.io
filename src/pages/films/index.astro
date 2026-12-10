@@ -6,6 +6,7 @@ import FilmCard from '../../components/FilmCard.astro';
 const films = (await getCollection('films')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 const groups = [
   { title: 'Adaptations', items: films.filter((f) => f.data.kind === 'Adaptation') },
+  { title: 'Tutorials', items: films.filter((f) => f.data.kind === 'Tutorial') },
   { title: 'Other video', items: films.filter((f) => f.data.kind === 'Other') },
 ].filter((g) => g.items.length > 0);
 const meta = (f: (typeof films)[number]) =>

@@ -54,7 +54,7 @@ const filmsCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    kind: z.enum(['Adaptation', 'Other']),
+    kind: z.enum(['Adaptation', 'Tutorial', 'Other']),
     youtube: z.string().url(),
     pubDate: z.date(),
     runtime: z.string(),

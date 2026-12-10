@@ -42,7 +42,7 @@ const facts: [string, string][] = [
 
     <div class="flex gap-6 mb-8 sans-meta flex-wrap">
       {storyHref && <a href={storyHref} class="article-link">Read the story &rarr;</a>}
-      <a href="/projects/scriptorium" class="article-link">How it was made: Scriptorium &rarr;</a>
+      {d.kind === 'Adaptation' && <a href="/projects/scriptorium" class="article-link">How it was made: Scriptorium &rarr;</a>}
     </div>
 
     <div class="article-body">
