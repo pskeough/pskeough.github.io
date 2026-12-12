@@ -2,16 +2,24 @@
 title: "Fly Embodiment: A Language Model in a Connectome-Driven Body"
 description: "A simulated fruit fly whose 138,639-neuron brain, built from the FlyWire connectome, drives a physics body in an editable world. A local language model is wired into it in both directions: it reads the fly's state and steers its legs, and the fly's hunger, threat and fatigue reshape how the model thinks."
 techStack: ["Python", "NVIDIA Warp", "MuJoCo", "FlyGym", "llama.cpp", "Qwen3", "JavaScript"]
+githubLink: "https://github.com/pskeough/flysim"
 status: "In Progress"
 order: 2
 ---
 import Clip from '../../components/Clip.astro';
+import YouTube from '../../components/YouTube.astro';
 
 ## Overview
 
 The simulator runs a whole fruit-fly brain, neuron by neuron, inside a walking fly body, and puts a language model in the loop as the fly's mind. The brain is a spiking model of all 138,639 neurons and 15,091,983 synapses in the FlyWire v783 connectome. Its output neurons move a MuJoCo body through a 3D world that can be edited live: sugar, water, bitter food, fire, ice, walls, other flies. A local Qwen3-4B reads what the fly senses and needs, thinks in short streamed sentences, and chooses what the legs do next. The fly's state flows back the other way. Hunger, threat, fatigue and intoxication shrink the model's working memory and attention, and can be added straight into its hidden state as steering vectors, so the same model reasons differently in a starving, frightened or drunk body.
 
 Everything runs locally on one desktop with two RTX 5060 Ti cards, in a browser app with the brain on one side and the world on the other.
+
+## Video and paper
+
+<YouTube url="https://youtu.be/ULJIZ5brCSs" title="I Gave an AI a Real Fly Brain. Then I Tortured It." caption="I Gave an AI a Real Fly Brain. Then I Tortured It. (19 min)" />
+
+The [working paper](/projects/fly-embodiment/fly-embodiment-working-paper.pdf) reports the system and its measurements in four pages. The code is public at [pskeough/flysim](https://github.com/pskeough/flysim), with a Windows installer that runs the whole simulation on one PC.
 
 <Clip
   src="/projects/fly-embodiment/E1_two_brains.mp4"
@@ -90,4 +98,4 @@ Ghost trials overlay ten runs with the model connected against ten with it switc
 
 ## Limits
 
-The connectome covers the brain but not the ventral nerve cord, so leg contact has no brain pathway, and flight is a placeholder driven from outside the model. The brain model has no neuromodulation, so caffeine and octopamine barely move it. Hunger, thirst and fatigue live in the body model, and the visible effects of drugs on walking are scripted. An explainer video is in production, and the code is not yet public.
+The connectome covers the brain but not the ventral nerve cord, so leg contact has no brain pathway, and flight is a placeholder driven from outside the model. The brain model has no neuromodulation, so caffeine and octopamine barely move it. Hunger, thirst and fatigue live in the body model, and the visible effects of drugs on walking are scripted.
