@@ -1,0 +1,42 @@
+---
+title: "Pinax: A Smaller FLUX.2 [klein] 4B for ComfyUI"
+description: "A shrunk version of FLUX.2 [klein] 4B for ComfyUI that makes pictures from text, edits images, and turns rough 3D renders into finished pictures. The files total 4.7 GB, against 12.1 GB for the standard ones."
+techStack: ["ComfyUI", "FLUX.2 [klein] 4B"]
+modelLink: "https://huggingface.co/pskeough/Pinax"
+# Paste the YouTube URL here. While it is empty, no video shows on the page.
+videoLink: ""
+status: "Released"
+order: 2.6
+---
+import Figure from '../../components/Figure.astro';
+import YouTube from '../../components/YouTube.astro';
+
+## Overview
+
+Pinax is a shrunk version of FLUX.2 [klein] 4B, an image model by Black Forest Labs, for use in ComfyUI. It does text to image, image editing, and turning rough 3D renders into finished pictures. I first built it for a game. The files total 4.7 GB, against 12.1 GB for the standard ones: the painter model is 2.46 GB, down from 4.07, and the text reader is 2.25 GB, down from 8.04.
+
+{frontmatter.videoLink && <YouTube url={frontmatter.videoLink} title="Pinax" />}
+
+<Figure
+  src="/projects/pinax/ramen.jpg"
+  alt="A bowl of ramen on a dark wooden counter with a halved egg, sliced pork, nori and noodles lifted by chopsticks"
+  caption="Made with Pinax from a written prompt."
+/>
+
+## How it works
+
+A much smaller text encoder reads the prompt, and a small trained translator converts what it reads for the painter model. The painter's numbers are rounded to make its file smaller. Each picture is painted small first, then a tiny enlarger scales it up and the painter makes one pass at full size.
+
+## Speed and memory
+
+These are median times on an RTX 5060 Ti 16 GB, the only card I have tested it on.
+
+- **Text to image.** 1.5 seconds, against 3.9 for the original Klein.
+- **Editing.** 2.1 seconds, against 7.6.
+- **Painting over a 3D render.** 2.0 seconds, against 7.6.
+
+The most graphics memory used was 4.8 GB, against 12.4 GB for the original.
+
+## License
+
+Pinax is a modified version of FLUX.2 [klein] 4B, released under Apache 2.0. It is an independent release, not made or endorsed by Black Forest Labs.

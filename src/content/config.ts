@@ -25,6 +25,8 @@ const projectsCollection = defineCollection({
     techStack: z.array(z.string()),
     githubLink: z.string().url().optional(),
     liveLink: z.string().url().optional(),
+    modelLink: z.string().url().optional(),
+    videoLink: z.string().url().or(z.literal('')).optional(),
     screenshot: z.string().optional(),
     status: z.string().optional(),
     order: z.number().optional(),
