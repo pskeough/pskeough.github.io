@@ -1,0 +1,20 @@
+---
+title: "I Made a Free AI Image Model That Only Needs 5 GB of VRAM"
+description: "I shrank FLUX.2 [klein] 4B until it ran in about 5 GB of VRAM, then tested it against the original and five other image models."
+kind: "Other"
+youtube: "https://youtu.be/01JD0IiiLIc"
+pubDate: 2026-12-25
+runtime: "11 min"
+tools: ["Pinax", "FLUX.2 [klein] 4B", "ComfyUI"]
+---
+import Figure from '../../components/Figure.astro';
+
+Pinax started as a part for a game I am building, which could not ship with an image model as large as the original. The video runs it on text to image, photo editing and 3D scenes, first against FLUX.2 [klein] 4B and then against Qwen, Ideogram, FLUX 3, Nano Banana and GPT Image, with one prompt and one try each. Mine loses some of those rounds, including a double-decker bus it gave a single deck.
+
+<Figure
+  src="/projects/pinax/castle-town.jpg"
+  alt="A plain 3D castle town on the left and the same town as a photograph on the right"
+  caption="A 3D scene from my game on the left, and the Pinax version on the right."
+/>
+
+The second half covers how the files went from 12.1 GB to 4.7 GB and why I am giving the model away. Downloads, setup and measurements are on the [Pinax project page](/projects/pinax).
