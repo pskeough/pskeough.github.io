@@ -29,6 +29,7 @@ const projectsCollection = defineCollection({
     videoLink: z.string().url().or(z.literal('')).optional(),
     screenshot: z.string().optional(),
     status: z.string().optional(),
+    group: z.enum(['worlds', 'research', 'tools']),
     order: z.number().optional(),
   }),
 });

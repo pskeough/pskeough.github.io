@@ -10,6 +10,11 @@ export default defineConfig({
   integrations: [tailwind({ applyBaseStyles: false }), mdx(), sitemap()],
   output: 'static',
   redirects: {
+    '/projects/equalizer-ai': '/projects',
+    '/projects/local-dungeon': '/projects',
+    '/projects/neptune-rewrite': '/projects',
+    '/projects/civilization-simulation': '/projects',
+    '/projects/authors-workshop': '/projects',
     '/research/access-not-capability': '/research/local-llms-privacy-constrained-research',
     '/research/private-documents-local-models': '/research/local-llms-privacy-constrained-research',
   },

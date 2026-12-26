@@ -24,9 +24,9 @@ const featuredWritings = [
 ].filter((x): x is NonNullable<typeof x> => Boolean(x));
 
 const featuredProjects = [
+  projects.find((p) => p.slug === 'world-builder'),
   projects.find((p) => p.slug === 'scriptorium'),
-  projects.find((p) => p.slug === 'fly-embodiment'),
-  projects.find((p) => p.slug === 'bird-calls')
+  projects.find((p) => p.slug === 'fly-embodiment')
 ].filter((x): x is NonNullable<typeof x> => Boolean(x));
 
 const folderForCategory: Record<'Major Works' | 'Short Fiction' | 'Essays & Poetry', string> = {

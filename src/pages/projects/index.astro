@@ -6,25 +6,47 @@ import ProjectCard from '../../components/ProjectCard.astro';
 const entries = (await getCollection('projects')).sort(
   (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999),
 );
+const herbai = (await getCollection('research')).find((r) => r.slug === 'herbai');
+
+const groups = [
+  { key: 'worlds', title: 'Worlds, Film and Images' },
+  { key: 'research', title: 'Research Systems' },
+  { key: 'tools', title: 'Tools and Client Work' },
+];
 ---
 
 <MainLayout title="Systems & Applications | Patrick Keough">
   <h1 class="section-header">Systems &amp; Applications</h1>
   <p class="text-ink-gray text-[1.05rem] max-w-[68ch] mb-12">
-    Software built around the research and the writing: a local film pipeline, embodied and
-    bioacoustic research projects in progress, memory and voice systems, local-first tools for
-    manuscript work, and one paid client system. Most repositories are public on GitHub.
+    Software built around the research and the writing. Most of it runs on one desktop computer.
+    Several projects are open source, and the private ones can be asked about by
+    <a href="mailto:pskeough@gmail.com" class="article-link">email</a>.
   </p>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-    {
-      entries.map((entry) => (
-        <ProjectCard
-          href={`/projects/${entry.slug}`}
-          title={entry.data.title}
-          description={entry.data.description}
-          techStack={entry.data.techStack}
-        />
-      ))
-    }
-  </div>
+  {
+    groups.map((group) => (
+      <section class="mb-14">
+        <h2 class="section-header !mt-0 !mb-6">{group.title}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {entries
+            .filter((entry) => entry.data.group === group.key)
+            .map((entry) => (
+              <ProjectCard
+                href={`/projects/${entry.slug}`}
+                title={entry.data.title}
+                description={entry.data.description}
+                techStack={entry.data.techStack}
+              />
+            ))}
+          {group.key === 'research' && herbai && (
+            <ProjectCard
+              href="/research/herbai"
+              title="HerbAI"
+              description={herbai.data.description}
+              techStack={['Python', 'llama.cpp', 'Hybrid retrieval']}
+            />
+          )}
+        </div>
+      </section>
+    ))
+  }
 </MainLayout>

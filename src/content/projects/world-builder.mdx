@@ -1,0 +1,45 @@
+---
+title: "World Builder"
+description: "Type a sentence and get a town. The request becomes a map, the map becomes a 3D place, and the streets can be flown over and walked, from a medieval city to a base on the Moon."
+techStack: ["Godot 4.8", "Python", "Node.js", "Rust", "DeepSeek"]
+status: "In Progress"
+group: "worlds"
+order: 1
+---
+import Clip from '../../components/Clip.astro';
+import Figure from '../../components/Figure.astro';
+
+World Builder turns a typed sentence into a town that can be flown over and walked through. A request such as a walled medieval city with a cathedral and a castle first becomes a two-dimensional map, and the buildings then rise from that map in 3D. The same pipeline has produced a Song dynasty river town, a Greek harbour, a Welsh market town, a desert oasis, a Dutch canal town and a base on the Moon.
+
+<Clip
+  src="/projects/world-builder/five-towns.mp4"
+  poster="/projects/world-builder/greek-harbour.jpg"
+  caption="Five towns, each built from one sentence: Song dynasty river town, Greek harbour, Welsh market town, desert oasis, Dutch canal town."
+/>
+
+## How it works
+
+A text model decides why the place exists, covering its land, water, period and trades, and then picks from a library of town plans. Ordinary code does the drawing. Streets, plots and houses follow the slope and the water, and each house sits inside its own plot so that buildings cannot overlap. Checks score the finished map for faults such as houses on streets or plots with no way in, and the planner keeps the best of up to four attempts.
+
+<div class="media-grid">
+<Figure
+  src="/projects/world-builder/desert-oasis.jpg"
+  alt="A walled desert town with a pool and palm grove seen from the air"
+  caption="The desert oasis from above."
+/>
+<Figure
+  src="/projects/world-builder/dutch-market.jpg"
+  alt="A brick market square with striped stalls, clay jars and people walking"
+  caption="The Dutch market square at street level."
+/>
+</div>
+
+## Speed
+
+A harbour city of 1,140 buildings took 166 seconds to plan while another job was running on the same computer. In a test version that reuses building shapes, modelling a town of 1,373 buildings fell from 275 seconds to 38, with a frame drawn in about 10 milliseconds at 1600 by 900 on an RTX 5060 Ti.
+
+## In progress
+
+Residents with households and trades are written for each street, and their daily lives are the part under construction now.
+
+Some of the models and clothing come from other makers, who are named in the [credits](/projects/world-builder/credits.txt).
