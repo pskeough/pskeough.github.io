@@ -7,16 +7,32 @@ const entries = (await getCollection('research')).sort(
   (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) ||
     b.data.pubDate.getTime() - a.data.pubDate.getTime(),
 );
+
+const inProgress = [
+  {
+    title: 'Clinical triage audit',
+    text: 'More than 50 models have answered 60 published patient vignettes under repeated changes to wording and answer format, for more than 1.2 million scored responses so far.',
+  },
+  {
+    title: 'Coding for a systematic review',
+    text: 'Language models are compared with human coders on the coding sheet of a systematic review in educational psychology, over 175,000 model calls.',
+  },
+  {
+    title: 'Graduate identity interviews',
+    text: 'An article with Robert H. Tai applies local model coders to interviews with university graduates about identity.',
+  },
+];
 ---
 
 <MainLayout title="Research & Audits | Patrick Keough">
   <h1 class="section-header">Research &amp; Audits</h1>
   <p class="text-ink-gray text-[1.05rem] max-w-[68ch] mb-12">
-    Empirical audits of large language model behavior: sycophancy under social pressure,
-    demographic bias in clinical simulation against real epidemiological baselines, and whether
-    post-hoc explanations faithfully report the variables that actually drove a model's output.
-    Two are arXiv preprints, and most of the rest are working papers with public, receipt-backed repositories.
-    The full program is indexed at
+    These studies test whether language models can be used as instruments, as raters of text and as
+    simulated respondents, by reading their output against human coders, population surveys and
+    planted errors. They cover sycophancy, demographic bias in clinical simulation, the
+    faithfulness of model explanations, qualitative coding and question answering over private
+    documents. Two are arXiv preprints, and most of the rest are working papers with a public
+    repository. The program is indexed at
     <a href="https://github.com/pskeough/Research_Collection_Patrick_Keough" class="article-link">Research_Collection_Patrick_Keough</a>
     on GitHub.
   </p>
@@ -33,7 +49,7 @@ const entries = (await getCollection('research')).sort(
           {entry.data.plate && (
             <a href={`/research/${entry.slug}`} class="plate mb-12 md:mb-0" tabindex="-1" aria-hidden="true">
               <figure>
-                <img src={entry.data.plate} alt="" width="240" loading="lazy" />
+                <img src={entry.data.plate} alt="" width="240" />
                 {entry.data.plateCaption && <figcaption>{entry.data.plateCaption}</figcaption>}
               </figure>
             </a>
@@ -42,4 +58,20 @@ const entries = (await getCollection('research')).sort(
       ))
     }
   </div>
+
+  <section id="in-progress" class="max-w-5xl mt-8 scroll-mt-8">
+    <h2 class="section-header">In Progress</h2>
+    <p class="text-ink-gray text-[1.05rem] max-w-[68ch] mb-8">
+      Three further studies are collecting data or being written, and their results will be posted
+      once each paper is complete.
+    </p>
+    <dl class="progress-list">
+      {inProgress.map((item) => (
+        <div>
+          <dt class="font-display">{item.title}</dt>
+          <dd>{item.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
 </MainLayout>

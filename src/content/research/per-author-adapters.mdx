@@ -1,0 +1,30 @@
+---
+title: "Per-Author LoRA Adapters"
+description: "A study of what a per-author adapter gains in style and loses in following the brief, across 13 authors, two model families and 40,726 generated passages."
+pubDate: 2026-10-15
+repoLink: "https://github.com/pskeough/decompose-regenerate-voice"
+status: "Working Paper"
+plate: "/research/per-author-adapters/fig1_corpus_size.png"
+plateCaption: "Fig. 1 · Adapter gain and cost by number of training briefs"
+order: 6
+---
+
+## Overview
+
+A LoRA adapter trained on one author's work moved a 4B model from 33% to 60% of passages attributed to the right author, against a chance rate of 7%. LoRA adds a small set of trained weights to a model and leaves the original weights in place. The same adapter covered 27 fewer points of the brief it was given. This study measures that exchange across thirteen authors, two model families and 40,726 generated passages.
+
+## Design
+
+Held-out passages from each author were first reduced to briefs holding content and no style. Qwen3 (4B, 8B and 14B) and Ministral 3 (3B, 8B and 14B) then regenerated each passage, once from prompts and once with the adapter, over 110 main runs. Six of the authors are in the public domain, five are contemporary and two are private, and Ministral was run on three of them. Three hosted models served as comparators.
+
+## Findings
+
+Similarity to the source on LUAR, an embedding model trained to place texts by the same author close together, rose by 0.049, 0.066 and 0.046 at the three Qwen3 sizes against a replicate difference of 0.023. Coverage of the brief, scored by an LLM judge, fell by 27 to 34 points for the same models. Parameter count did not change the style gain and corpus size did, with a Spearman correlation of 0.72 across authors.
+
+![Two panels plotting 13 authors: change in style similarity and change in brief coverage against the number of training briefs](/research/per-author-adapters/fig1_corpus_size.png)
+*Figure 1: Adapter minus base model for each of 13 authors, averaged over the Qwen3 sizes. The grey band is the largest difference between two runs of the same configuration.*
+
+In a within-author series on Chesterton the gain was 0.022 at 25 briefs, 0.085 at 50 and 0.119 at 235. Prompting with the author's name and three retrieved passages gave about 60% of the 4B adapter's gain at a fifth of its coverage cost. The 4B adapter tied three hosted models on style past about 100 briefs, while the hosted models kept 44 to 46 more points of coverage.
+
+---
+**[Code, tables and full synthesis on GitHub](https://github.com/pskeough/decompose-regenerate-voice)**

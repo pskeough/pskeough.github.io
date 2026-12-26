@@ -39,6 +39,7 @@ const writingCollection = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     pubDate: z.date().optional(),
+    order: z.number().optional(),
     category: z.enum(['Major Works', 'Short Fiction', 'Essays & Poetry']),
     genre: z.string().optional(),
     isExcerpt: z.boolean().default(false),

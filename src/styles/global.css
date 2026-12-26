@@ -127,9 +127,12 @@
     border-color: var(--accent-red);
   }
 
+  /* 1px gaps over a tinted background draw the dividers at any column count */
   .stat-strip {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: rgba(68, 68, 68, 0.35);
     border-top: 1px solid var(--ink-gray);
     border-bottom: 1px solid var(--ink-gray);
   }
@@ -140,10 +143,29 @@
     }
   }
 
-  @media (min-width: 1200px) {
-    .stat-strip {
-      grid-template-columns: repeat(6, 1fr);
+  .progress-list {
+    display: grid;
+    gap: 2rem 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .progress-list {
+      grid-template-columns: repeat(3, 1fr);
     }
+  }
+
+  .progress-list dt {
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-top: 3px solid var(--ink-black);
+    padding-top: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .progress-list dd {
+    margin: 0;
+    color: var(--ink-gray);
+    line-height: 1.6;
   }
 
   .stat {
@@ -152,20 +174,7 @@
     gap: 0.35rem;
     padding: 1.5rem 1.25rem;
     border-bottom: none;
-  }
-
-  .stat + .stat {
-    border-left: 1px solid rgba(68, 68, 68, 0.35);
-  }
-
-  @media (max-width: 767px) {
-    .stat:nth-child(odd) {
-      border-left: none;
-    }
-
-    .stat:nth-child(n + 3) {
-      border-top: 1px solid rgba(68, 68, 68, 0.35);
-    }
+    background: var(--bg-manila);
   }
 
   .stat-number {

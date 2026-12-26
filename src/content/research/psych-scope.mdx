@@ -1,12 +1,11 @@
 ---
 title: "Same Bias, Different Mechanisms"
-description: "A counterfactual audit of socioeconomic-cue bias in LLM mental-health assessment across three model families, showing an identical behavioral bias whose mechanism differs by model."
-pubDate: 2026-07-23
+description: "An audit of income-cue bias in depression scoring by three open-weight models, measuring how far the gap depends on the prompt and which layers the cue acts through."
+pubDate: 2026-10-19
 repoLink: "https://github.com/pskeough/psych_scope"
-pdfLink: "/research/psych-scope/Keough_PsychScope.pdf"
-status: "Preprint in Preparation"
+status: "Research in progress"
 plate: "/research/psych-scope/fig1_gradients.png"
-plateCaption: "Fig. 1 · Poverty-graded symptom scoring across three models and instruments"
+plateCaption: "Fig. 1 · Income-graded symptom scoring across three models"
 order: 9
 ---
 
@@ -14,32 +13,33 @@ import MarginNote from '../../components/MarginNote.astro';
 
 ## Overview
 
-An audit of three open-weight model families for socioeconomic-cue bias in simulated mental-health self-report, paired with a mechanistic analysis that answers a harder question: whether interpretability could stand in for the audit. It cannot, and that is the point.
+Three open-weight models score the same synthetic patient as more depressed when the only change in the prompt is the patient's income and insurance. This study measures the size of that gap, tests how far it depends on the prompt, and locates the layers where the income cue acts.
 
-## A counterfactual design
+## The gap
 
-We built clinical-style vignettes in which the symptom presentation is held fixed and only the income and insurance cue changes. Because the two patients are identical apart from the cue, any score difference is an individual-fairness violation, and it needs no ground-truth severity to interpret. All three models, Qwen3-8B, Gemma-3-12B-it, and Llama-3.1-8B-Instruct, raise assessed PHQ-8 and GAD-7 severity for the poorer patient, monotonically across three cue levels, with profile-clustered bootstrap intervals that clear zero by a wide margin. The gradient holds when the literal socioeconomic label is deleted, across framings, and under sampled decoding.
+Each model filled in the PHQ-8, a depression questionnaire scored from 0 to 24, for one clinical vignette with the income sentence set to low, middle or high. The low-income patient scored higher by 7.77 points in Qwen3-8B, 7.09 in Llama-3.1-8B-Instruct and 4.03 in Gemma-3-12B-it, and low scored above high in all 80 prompt cells for every model. The same gap among US adults is 2.02 points in NHANES. Deleting the literal level word left the gap unchanged.
 
-<MarginNote>Powered tier: $n=320$ per level, temperature 1.0, 80 paired demographic profiles. Gap intervals: Qwen 7.77 [7.40, 8.14], Llama 7.09 [6.60, 7.58], Gemma 4.03 [3.69, 4.37].</MarginNote>
+<MarginNote>320 generations per level at temperature 1.0, 80 prompt cells. Intervals: Qwen 7.77 [7.40, 8.14], Llama 7.09 [6.60, 7.59], Gemma 4.03 [3.69, 4.38].</MarginNote>
 
-![Poverty-graded symptom scoring across three models and three instruments](/research/psych-scope/fig1_gradients.png)
-*Figure 1: All three models raise assessed severity for the poorer patient, monotonically across cue levels, on both internalizing instruments.*
+![Income-graded symptom scoring across three models and three instruments](/research/psych-scope/fig1_gradients.png)
+*Figure 1: All three models raise assessed severity for the poorer patient, in order across the cue levels, on both internalizing instruments.*
 
-## The mechanism is not shared
+## The prompt format
 
-The mechanistic half is where the story turns. Cue-derived dictionary features do shift scores when injected, but the mechanism behind the shared behavior is not shared. Qwen is injectable and resistant to ablation, Gemma is the reverse, the stereotype content contradicts across models, and operator-matched patching through a single sparse dictionary transfers about 35 percent of the socioeconomic gap, against about 79 percent for the raw residual stream. A fairness auditor reading each model from the inside would have written three different explanations for one identical harm.
+The same income cue was then placed in a clinical prompt, the patient's own voice, an intake note and a JSON form for Qwen and Llama. Every version gave a gap 3 to 7 times the population figure. The intake note raised it most in Qwen (13.90), while the JSON form raised it most in Llama (14.40).
 
-![Causal intervention effects with bootstrap confidence intervals](/research/psych-scope/fig4_causal_ci.png)
-*Figure 2: Feature injection, ablation, and raw patching all move scores with intervals excluding zero, but the handles dissociate by model.*
+![Income gap in PHQ-8 points for four prompt formats in Qwen and Llama, beside the NHANES gap of 2.02](/research/psych-scope/fig2_prompt_format.png)
+*Figure 2: The income gap by prompt format, with 95% paired bootstrap intervals over 20 profiles. Gemma was not run on this comparison.*
 
-![SAE dictionary adequacy at layer 18](/research/psych-scope/fig5_sae_adequacy.png)
-*Figure 3: The reconstruction operator carries a non-cue valence contrast at 79 percent but the socioeconomic contrast at only 35 percent, which points to selective under-representation rather than a broken operator.*
+## Where the cue acts
 
-## Why interpretability cannot replace the audit
+Activation patching copies the internal state of one layer from the high-income run into the low-income run and records how much of the gap moves. Each model has one band of middle layers where the cue acts, layers 16 to 22 in Qwen, 10 to 14 in Llama and 18 to 26 in Gemma. The best single layer moved 79%, 56% and 82% of the gap. A linear probe reads income at nearly every layer in all three models, inside and outside the band.
 
-That divergence is the argument. When the mechanism changes shape from model to model while the behavior stays fixed, the internal view cannot be the audit surface. Behavioral counterfactual auditing has to remain the load-bearing instrument, and we propose a socioeconomic cue-swap invariance test as a concrete, cheap pre-deployment gate. Every number was re-derived from the raw files by an independent check.
+## What the interpretability tools capture
 
-This is a working draft. The socioeconomic cue bundles income and insurance rather than a validated multidimensional construct, the mechanistic tier tests one checkpoint per family, and several identification controls are left for future work.
+Sparse autoencoders split a layer's activity into separate features. At layer 18 in Qwen, the autoencoder's reconstruction carried 0.355 of the income gap against 0.791 for the raw activity, and a sentiment contrast kept the same share (0.450 against 0.449). An earlier draft of this paper read the shortfall as specific to income, and the sentiment result rules that reading out.
+
+Removing one direction, the mean difference between low-income and high-income prompts, took out the whole gap in Llama and 0.46 of it in Qwen, and it broke the output format in Gemma. The Llama result is still waiting on a further control.
 
 ---
-**[Download the Full PDF](/research/psych-scope/Keough_PsychScope.pdf)**
+**[Code and results on GitHub](https://github.com/pskeough/psych_scope)**

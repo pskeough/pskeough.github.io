@@ -18,7 +18,7 @@ import YouTube from '../../components/YouTube.astro';
 
 HerbAI is a local research assistant built with Robert H. Tai for a research group at ACU, and between 4 and 7 November 2026 we tested it against an answer key taken from one senior researcher's own citations. From 6,923 self-citation sentences in 402 of the author's papers, sentences of the form "Author (1986) found X", we built 879 test items, each asking which paper supports a claim once its citation had been removed.
 
-The system holds 440 of the author's roughly 988 works, the share that could be collected from the open web, split into 76,023 passages. A search system retrieves 50 candidates per question, a reranker orders them, and the top 16 passages go to a Gemma 4 answer model on one 16 GB graphics card that writes a cited answer. We ran retrieval once per item and replayed the same 16 saved passages to every model, and registered every test before opening any score.
+The build tested in November held 440 of the author's roughly 988 works, the share that could be collected from the open web, split into 76,023 passages. A search system retrieves 50 candidates per question, a reranker orders them, and the top 16 passages go to a Gemma 4 answer model on one 16 GB graphics card that writes a cited answer. The collection has grown since the test to 562 papers in 102,518 passages, and the assistant has run on the researcher's own computer since November 2026. We ran retrieval once per item and replayed the same 16 saved passages to every model, and registered every test before opening any score.
 
 <div class="media-grid">
 <YouTube url="https://www.youtube.com/watch?v=PWV-ZQN9u2o" title="HerbAI general demo" caption="General demo" />

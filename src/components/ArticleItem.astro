@@ -11,7 +11,7 @@ const { href, title, description, meta = [], size = 'lg' } = Astro.props;
 const titleSize = size === 'lg' ? 'text-[1.75rem]' : 'text-[1.4rem]';
 const excerptSize = size === 'lg' ? 'text-[1.05rem]' : 'text-[0.95rem]';
 
-const TAGGED = /^(arxiv preprint|preprint|paper|pilot study|work in progress|in progress|completed|novel|short fiction|essay|poetry|wip|client work)$/i;
+const TAGGED = /^(arxiv preprint|preprint|paper|working paper|preprint in preparation|research in progress|pilot study|work in progress|in progress|completed|novel|short fiction|essay|poetry|wip|client work)$/i;
 ---
 
 <article class="mb-12">
