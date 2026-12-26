@@ -6,15 +6,56 @@ status: "In Progress"
 group: "research"
 order: 2
 ---
+import Figure from '../../components/Figure.astro';
 
-This project reads photographs of clay tablets and translates them into English, scoring every stage on tablets the models never saw in training. The tablets are Neo-Assyrian letters from the State Archives of Assyria. General vision models failed at the task in the first test, where Qwen3-VL-8B returned one box around the whole inscription on all seven tablets.
+This project reads photographs of clay tablets and translates them into English, scoring every stage on tablets the models never saw in training. The tablets are Neo-Assyrian texts from the State Archives of Assyria. General vision models failed at the task in the first test, where Qwen3-VL-8B returned one box around the whole inscription on all seven tablets.
 
 ## How it works
 
 The working chain has four steps. A relief model converts the photograph into an image of the surface, a row finder locates the lines of writing, a line reader names the signs, and a fine-tuned translator produces the English. Labelled signs are scarce, so existing transliterations were matched to photographs automatically, growing 370 labelled lines to about 14,700. Sign classification on unseen tablets rose from 69 to 80 percent with the added lines.
 
+## One tablet, start to finish
+
+This piece of court literature from Nineveh was held out of training.
+
+<div class="media-grid">
+<Figure
+  src="/projects/cuneiform/tablet-photo.jpg"
+  alt="A broken clay tablet covered in rows of cuneiform signs"
+  caption="The photograph that goes in."
+/>
+<Figure
+  src="/projects/cuneiform/tablet-relief.jpg"
+  alt="The same tablet as a grey surface image with the wedges standing out in black"
+  caption="The relief image keeps the shape of the wedges and drops color and lighting."
+/>
+</div>
+
+<Figure
+  narrow
+  src="/projects/cuneiform/tablet-rows.jpg"
+  alt="The relief image with green and orange boxes around the rows of writing"
+  caption="Green boxes mark the lines labelled by hand. Orange boxes mark the rows found from the image alone."
+/>
+
+<Figure
+  src="/projects/cuneiform/line-reading.jpg"
+  alt="Six lines of the tablet, each with the correct signs and the signs the model read below it"
+  caption="Six lines read by the model, with correct signs in green, wrong ones in red and missed ones in grey. It made 29 errors over 87 signs here, and about half the signs across the whole face came out wrong."
+/>
+
+The last step turns signs into English. One passage from this tablet came out three ways.
+
+- **Published translation.** "[Princes and governors kne]el before you and praise the valour of your lordship."
+- **From the correct signs.** "The princes (and) governors are assembled before you; your greatness is yours."
+- **From the photograph, with line positions given.** “[...] will come before you. The king, my lord, can be glad.”
+
 ## Where it stands
 
 Reading remains the weak step. The line reader gets about half of the signs wrong on a typical tablet. Working from the photograph alone, the chain recovers 21 percent of the content words in the published translation, against 46 percent when the translator is given the correct signs.
 
-A translation borrowed from an unrelated passage recovers 1 percent. The scores cover 144 passages from 14 held-out tablets. Tablet photographs belong to the museums that hold them, so none are shown here.
+A translation borrowed from an unrelated passage recovers 1 percent. The scores cover 144 passages from 14 held-out tablets.
+
+## Image credit
+
+Tablet K 6064 ([P336150](https://cdli.earth/P336150)). Photograph © The Trustees of the British Museum, supplied through the Cuneiform Digital Library Initiative and shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The relief, row and line pictures are adapted from it and carry the same license. The published translation is from the State Archives of Assyria Online, volume 3, text 45.
