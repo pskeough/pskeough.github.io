@@ -29,6 +29,16 @@ Pinax is a shrunk version of FLUX.2 [klein] 4B, an image model by Black Forest L
 />
 </div>
 
+## Try it in the browser
+
+The first version of this needed eight files from four places, each in the right folder, before it would draw anything. I built a page that does that part for you. It runs inside ComfyUI, downloads and checks the 5.1 GB of files, then lets you draw from a sentence or drop in a picture and say what to change.
+
+<Figure
+  src="/projects/pinax/pinax-page.jpg"
+  alt="The Pinax page with a plain 3D town in the left column and the same town repainted in oils in the middle"
+  caption="Editing on the Pinax page. The 3D town on the left is the input."
+/>
+
 ## Speed and memory
 
 - **Draw from a sentence.** 1.5 seconds, against 3.9 for the original.
@@ -47,9 +57,11 @@ The [methods file](https://huggingface.co/pskeough/Pinax/blob/main/METHODS.md) c
 
 ## Setup
 
-1. Download the files listed on the [model page](https://huggingface.co/pskeough/Pinax). Three come from their original makers, and the table there gives the folder for each.
-2. Copy `nodes/pinax_nodes` into ComfyUI's `custom_nodes` folder and restart ComfyUI.
-3. Run one of the four [workflows](https://huggingface.co/pskeough/Pinax/tree/main/workflows). They are in ComfyUI's API format, and node 4 holds the prompt.
+1. Install [ComfyUI](https://www.comfy.org/download) if you don't have it.
+2. Download [pinax_nodes.zip](https://huggingface.co/pskeough/Pinax/resolve/main/pinax_nodes.zip?download=true), unzip it, and move the `pinax_nodes` folder into ComfyUI's `custom_nodes` folder.
+3. Restart ComfyUI, open `http://127.0.0.1:8188/pinax` and press the download button. The ComfyUI desktop app normally uses port 8000 in place of 8188.
+
+If you prefer the node graph, drag one of the [two workflows](https://huggingface.co/pskeough/Pinax#workflows) onto the ComfyUI window once the files are there.
 
 If an AI agent is doing the setup, give it [AGENTS.md](https://huggingface.co/pskeough/Pinax/blob/main/AGENTS.md).
 
