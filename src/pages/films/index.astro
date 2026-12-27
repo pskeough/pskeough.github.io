@@ -3,19 +3,20 @@ import { getFilmGroups } from '../../utils/films';
 import MainLayout from '../../layouts/MainLayout.astro';
 import FilmCard from '../../components/FilmCard.astro';
 
-const { experiments, shortFilms } = await getFilmGroups();
+const { featured, shortFilms, more } = await getFilmGroups();
 const groups = [
-  { title: 'AI Experiments', items: experiments },
+  { title: 'Featured', items: featured },
   { title: 'Short Films', items: shortFilms },
+  { title: 'More Videos', items: more },
 ].filter((g) => g.items.length > 0);
-const meta = (f: (typeof experiments)[number]) =>
+const meta = (f: (typeof featured)[number]) =>
   [f.data.runtime, f.data.pubDate.getFullYear(), ...(f.data.shots ? [`${f.data.shots} shots`] : [])].join(' • ');
 ---
 
 <MainLayout title="Film & Video | Patrick Keough">
   <h1 class="section-header">Film &amp; Video</h1>
   <p class="text-ink-gray text-[1.05rem] max-w-[68ch] mb-12">
-    The experiments are me trying something with AI on camera, like connecting a simulated fly brain to a
+    Some of these are me trying something with AI on camera, like connecting a simulated fly brain to a
     language model or turning grey 3D boxes into a finished picture. The short films are narrated and come
     from my own fiction. I write the text and record the narration, and the pictures come from <a href="/projects/scriptorium" class="article-link">Scriptorium</a>, a
     pipeline that runs every image and video model on my own two graphics cards.
@@ -31,4 +32,7 @@ const meta = (f: (typeof experiments)[number]) =>
       </div>
     </section>
   ))}
+  <div class="sans-meta">
+    <a href="https://www.youtube.com/@freyasfallacy" class="article-link">Shorts and everything else on YouTube &rarr;</a>
+  </div>
 </MainLayout>

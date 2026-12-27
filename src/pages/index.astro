@@ -9,8 +9,8 @@ import { getFilmGroups } from '../utils/films';
 const research = await getCollection('research');
 const projects = await getCollection('projects');
 const writing = await getCollection('writing');
-const { experiments, shortFilms } = await getFilmGroups();
-const films = [...experiments, ...shortFilms];
+const { featured, shortFilms } = await getFilmGroups();
+const films = [...featured, ...shortFilms];
 
 const featuredResearch = [
   research.find((r) => r.slug === 'psychbench'),

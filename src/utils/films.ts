@@ -1,15 +1,13 @@
 import { getCollection } from 'astro:content';
 
-// The two groups of listed videos, in the order they appear on /films and the home page.
+// Every video, split into the groups shown on /films. The home page shows the first two.
 export async function getFilmGroups() {
-  const films = (await getCollection('films', (f) => f.data.listed)).sort(
-    (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-  );
-  const place = (f: (typeof films)[number]) => f.data.order ?? Infinity;
+  const films = (await getCollection('films')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
   return {
-    experiments: films
-      .filter((f) => f.data.kind === 'Experiment')
-      .sort((a, b) => (place(a) === place(b) ? 0 : place(a) - place(b))),
-    shortFilms: films.filter((f) => f.data.kind === 'Adaptation'),
+    featured: films
+      .filter((f) => f.data.featured !== undefined)
+      .sort((a, b) => a.data.featured! - b.data.featured!),
+    shortFilms: films.filter((f) => f.data.featured === undefined && f.data.kind === 'Adaptation'),
+    more: films.filter((f) => f.data.featured === undefined && f.data.kind !== 'Adaptation'),
   };
 }

@@ -59,8 +59,7 @@ const filmsCollection = defineCollection({
     title: z.string(),
     description: z.string(),
     kind: z.enum(['Adaptation', 'Experiment']),
-    order: z.number().optional(), // place among the experiments; videos without one follow, newest first
-    listed: z.boolean().default(true), // false keeps the page but takes the card off the lists
+    featured: z.number().optional(), // place in the Featured row; without it, a video goes under More Videos
     youtube: z.string().url(),
     pubDate: z.date(),
     runtime: z.string(),
