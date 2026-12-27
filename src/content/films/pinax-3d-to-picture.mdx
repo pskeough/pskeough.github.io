@@ -1,0 +1,20 @@
+---
+title: "Turn Rough 3D Into Finished Art in 3 Seconds (Free, ComfyUI)"
+description: "A walkthrough of the page I built for Pinax: load a rough 3D model, type a sentence and get a finished picture, with the full setup."
+kind: "Tutorial"
+youtube: "https://youtu.be/J6bPAF2yDL0"
+pubDate: 2026-12-27
+runtime: "6 min"
+tools: ["Pinax", "ComfyUI"]
+---
+import Figure from '../../components/Figure.astro';
+
+I first released Pinax as two ComfyUI workflows, and getting them to run meant putting eight files from four places into the right folders. This video covers the page I built to replace that. I start with a street made of grey boxes and ask for a rainy night, which took 3.1 seconds on my RTX 5060 Ti.
+
+<Figure
+  src="/projects/pinax/grey-street.jpg"
+  alt="A street of plain grey 3D boxes on the left and the same street on a rainy night on the right"
+  caption="The grey street from the video, and the picture Pinax made from it."
+/>
+
+After that I show how to open your own 3D files, edit a finished picture, and set everything up, from installing ComfyUI to downloading the model. You can also swap in a different model if you already have one you like. The last part shows what it gets wrong. The download and written steps are on the [Pinax project page](/projects/pinax), and [the first video](/films/pinax-5gb-image-model) covers how I made the model small enough to do this.
