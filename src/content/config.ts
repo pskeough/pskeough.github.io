@@ -58,7 +58,9 @@ const filmsCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    kind: z.enum(['Adaptation', 'Tutorial', 'Other']),
+    kind: z.enum(['Adaptation', 'Experiment']),
+    order: z.number().optional(), // place among the experiments; videos without one follow, newest first
+    listed: z.boolean().default(true), // false keeps the page but takes the card off the lists
     youtube: z.string().url(),
     pubDate: z.date(),
     runtime: z.string(),

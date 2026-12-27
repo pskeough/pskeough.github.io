@@ -4,11 +4,13 @@ import MainLayout from '../layouts/MainLayout.astro';
 import ArticleItem from '../components/ArticleItem.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import FilmCard from '../components/FilmCard.astro';
+import { getFilmGroups } from '../utils/films';
 
 const research = await getCollection('research');
 const projects = await getCollection('projects');
 const writing = await getCollection('writing');
-const films = (await getCollection('films')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const { experiments, shortFilms } = await getFilmGroups();
+const films = [...experiments, ...shortFilms];
 
 const featuredResearch = [
   research.find((r) => r.slug === 'psychbench'),
@@ -154,7 +156,7 @@ const stats = [
       ))}
     </div>
     <div class="mt-6 sans-meta">
-      <a href="/films" class="article-link">All films &rarr;</a>
+      <a href="/films" class="article-link">All videos &rarr;</a>
     </div>
   </section>
 </MainLayout>
